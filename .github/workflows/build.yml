@@ -9,7 +9,15 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v3
         with: {gradle-version: '8.7'}
-      - run: unzip -o "VideoBrillante*"
-      - run: gradle assembleDebug
+      - run: |
+          ls -la
+          for z in *.zip; do unzip -o "$z"; done
+          ls -la
+      - run: |
+          DIR=$(dirname $(find . -name settings.gradle | head -1))
+          echo "Proyecto en: $DIR"
+          cd "$DIR"
+          gradle assembleDebug
+          find . -name "*.apk"
       - uses: actions/upload-artifact@v4
-        with: {name: app-debug, path: app/build/outputs/apk/debug/app-debug.apk}
+        with: {name: app-debug, path: "**/app-debug.apk"}
