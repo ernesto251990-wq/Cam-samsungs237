@@ -21,3 +21,4 @@ jobs:
           find . -name "*.apk"
       - uses: actions/upload-artifact@v4
         with: {name: app-debug, path: "**/app-debug.apk"}
+ 
